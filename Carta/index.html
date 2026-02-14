@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta Especial ❤️</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Notificación -->
+    <div id="notification" class="notification">
+        <div class="notification-content">
+            <div>✉️</div>
+            <div>
+                <p><strong>Tienes un nuevo mensaje</strong></p>
+                <p>Revisa tu carta especial</p>
+            </div>
+            <div class="notification-close">&times;</div>
+        </div>
+    </div>
+
+    <!-- Carta -->
+    <div class="letter-container">
+        <div class="letter-image" id="letterContainer">
+            💌
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="letterModal" class="modal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div class="letter-paper" id="letterPaper">
+                <h1>Algo especial, para ti</h1>
+                <p id="greeting"></p>
+                <p id="paragraph1"></p>
+                <p id="paragraph2"></p>
+                <p id="paragraph3"></p>
+                <p id="paragraph4"></p>
+                <p id="signature1"></p>
+                <p id="signature2"></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="loveMessage" class="love-message">
+        <p id="loveText"></p>
+    </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const letterTexts = {
+        greeting: "Mi niña,",
+        paragraph1: "Quiero empezar estas palabras pidiéndote perdón desde lo más profundo de mi corazón.",
+        paragraph2: "Han sido 5 años a tu lado llenos de recuerdos hermosos.",
+        paragraph3: "Quiero que tengas un bonito día y que la vida te regale cosas hermosas.",
+        paragraph4: "Te amo demasiado. Ojalá la vida nos dé una nueva oportunidad.",
+        signature1: "Te amo princesita,",
+        signature2: "Siempre serás tú todo para mí."
+    };
+
+    const loveMessageText = "Te amo mucho ❤️";
+
+    function typeText(element, text, speed = 30) {
+        return new Promise((resolve) => {
+            element.textContent = "";
+            let i = 0;
+            const timer = setInterval(() => {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(timer);
+                    resolve();
+                }
+            }, speed);
+        });
+    }
+
+    async function showLetterWithTyping() {
+        const modal = document.getElementById("letterModal");
+        modal.style.display = "flex";
+
+        for (const key in letterTexts) {
+            await typeText(document.getElementById(key), letterTexts[key], 30);
+            await new Promise(resolve => setTimeout(resolve, 300));
+        }
+    }
+
+    function closeLetter() {
+        const modal = document.getElementById("letterModal");
+        modal.style.display = "none";
+
+        Object.keys(letterTexts).forEach(key => {
+            document.getElementById(key).textContent = "";
+        });
+
+        document.getElementById("loveMessage").style.display = "block";
+        typeText(document.getElementById("loveText"), loveMessageText, 80);
+
+        setTimeout(() => {
+            document.getElementById("loveMessage").style.display = "none";
+        }, 4000);
+    }
+
+    document.getElementById("letterContainer").addEventListener("click", showLetterWithTyping);
+    document.getElementById("closeModal").addEventListener("click", closeLetter);
+    document.getElementById("modalOverlay").addEventListener("click", closeLetter);
+
+    window.addEventListener("load", function () {
+        setTimeout(() => {
+            document.getElementById("notification").classList.add("show");
+        }, 1000);
+
+        setTimeout(() => {
+            document.getElementById("notification").classList.remove("show");
+        }, 6000);
+    });
+
+    document.querySelector(".notification-close").addEventListener("click", function () {
+        document.getElementById("notification").classList.remove("show");
+    });
+
+});
+</script>
+
+</body>
+</html>
